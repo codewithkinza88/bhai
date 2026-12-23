@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A realistic, full-screen digital birthday memory book crafted with love, photographs, cute doodles, and heartfelt messages for Bhai." />
+
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient Golden Dust & Stars Background -->
+  <div class="bg-stars" id="bg-stars" aria-hidden="true"></div>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Background Audio (Autoplays on first click, continuously looping) -->
+  <audio id="bg-audio" loop preload="auto" aria-hidden="true">
+    <source src="music/birthday.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Final Page Cute "Happy Birthday to You" Song -->
+  <audio id="final-bday-audio" loop preload="auto" aria-hidden="true">
+    <source src="music/happy-birthday.wav" type="audio/wav" />
+  </audio>
+
+  <!-- Main App Viewport (Full Screen) -->
+  <main id="app">
+
+    <!-- ── 3D COVER SCREEN (FULL SCREEN TOME) ──────────────── -->
+    <section id="cover-screen" aria-label="Book cover">
+      <div class="book-cover-wrap" id="book-cover-wrap">
+        <div class="book-cover-3d" id="book-cover-3d" role="img" aria-label="A closed luxury memory book">
+
+          <!-- 3D Casing & Gilded Stacked Edge -->
+          <div class="cover-casing-back" aria-hidden="true"></div>
+          <div class="cover-page-block-right" aria-hidden="true"></div>
+          <div class="cover-page-block-bottom" aria-hidden="true"></div>
+
+          <!-- Realistic Spine with Raised Ribs & Stamped Title -->
+          <div class="cover-spine" aria-hidden="true">
+            <div class="spine-rib rib-top"></div>
+            <div class="spine-rib rib-mid-top"></div>
+            <span class="spine-title">BHAI • MEMORY BOOK</span>
+            <div class="spine-rib rib-mid-bot"></div>
+            <div class="spine-rib rib-bot"></div>
+          </div>
+
+          <!-- Luxury Hardcover Face -->
+          <div class="cover-face" id="cover-face">
+            <!-- 4 Ornate Antique Brass Filigree Corners -->
+            <div class="corner-bracket bracket-tl" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-tr" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-bl" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-br" aria-hidden="true"></div>
+
+            <!-- Embossed Gold Foil Borders -->
+            <div class="cover-flourish" aria-hidden="true"></div>
+            <div class="cover-inner-border" aria-hidden="true"></div>
+
+            <div class="cover-crest" aria-hidden="true">👑</div>
+            <h1 class="cover-title">"There's Something Inside…"</h1>
+            <div class="cover-divider" aria-hidden="true"></div>
+            <p class="cover-subtitle">Open this book to see my love for you, all our memories, and everything I wanted to say.</p>
+
+            <button class="cover-open-btn" id="open-book-btn" onclick="openBook()" aria-label="Open the memory book">
+              <span class="btn-text">Open the Book</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── REALISTIC FULL-SCREEN BOOK READER ───────────────── -->
+    <section id="book-reader" aria-label="Memory book">
+
+      <!-- Realistic 3D Book Stage -->
+      <div class="book-stage" role="presentation">
+        <div class="book-body" id="book-body">
+
+          <!-- Hardcover Casing Underlay (extends beyond pages like real hardback book) -->
+          <div class="book-hardcover-back" aria-hidden="true">
+            <div class="casing-corner casing-tl"></div>
+            <div class="casing-corner casing-tr"></div>
+            <div class="casing-corner casing-bl"></div>
+            <div class="casing-corner casing-br"></div>
+          </div>
+
+          <!-- Realistic 3D Stacked Page Thickness Edges -->
+          <div class="page-stack-left" id="page-stack-left" aria-hidden="true"></div>
+          <div class="page-stack-right" id="page-stack-right" aria-hidden="true"></div>
+          <div class="page-stack-bottom" id="page-stack-bottom" aria-hidden="true"></div>
+
+          <!-- Spread Container -->
+          <div class="spread-container" id="spread-container">
+
+            <!-- LEFT PAGE -->
+            <div class="page page-left" id="page-left">
+              <div class="page-edge-highlight" aria-hidden="true"></div>
+              <div class="page-border-frame" aria-hidden="true"></div>
+              <div class="page-gutter-shadow" aria-hidden="true"></div>
+
+              <!-- Interactive Corner Dog-ear Flip Hint -->
+              <div class="page-corner-curl curl-left" id="curl-hint-left" title="Click to flip back" aria-hidden="true">
+                <span class="curl-arrow">&larr;</span>
+              </div>
+
+              <!-- Photo & Scrapbook Layout -->
+              <div class="left-page-inner" id="left-page-inner"></div>
+
+              <!-- Left Page Doodles & Stickers -->
+              <div class="doodles-layer left-doodles-layer" id="left-doodles-layer" aria-hidden="true"></div>
+
+              <span class="page-num" id="left-page-num"></span>
+            </div>
+
+            <!-- CENTER SPINE VALLEY & BINDING -->
+            <div class="book-spine-center" aria-hidden="true">
+              <div class="spine-headband headband-top"></div>
+              <div class="spine-sewing-threads"></div>
+              <div class="spine-crease-shadow"></div>
+              <div class="spine-headband headband-bottom"></div>
+
+              <!-- Satin Silk Ribbon Bookmark with Physics Sway -->
+              <div class="ribbon-bookmark" id="ribbon-bookmark" title="Bookmark Ribbon">
+                <div class="ribbon-highlight"></div>
+                <div class="ribbon-tail"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE (WRITING & HEARTFELT WORDS + CUTE DOODLES) -->
+            <div class="page page-right" id="page-right">
+              <div class="page-edge-highlight" aria-hidden="true"></div>
+              <div class="page-border-frame" aria-hidden="true"></div>
+              <div class="page-gutter-shadow" aria-hidden="true"></div>
+
+              <!-- Interactive Corner Dog-ear Flip Hint -->
+              <div class="page-corner-curl curl-right" id="curl-hint-right" title="Click to flip next" aria-hidden="true">
+                <span class="curl-arrow">&rarr;</span>
+              </div>
+
+              <!-- Text & Title Layout -->
+              <div class="right-page-inner" id="right-page-inner"></div>
+
+              <!-- Right Page Cute Doodles & Stickers -->
+              <div class="doodles-layer" id="doodles-layer" aria-hidden="true"></div>
+
+              <span class="page-num" id="right-page-num"></span>
+            </div>
+
+          </div>
+
+          <!-- Page-turn 3D overlay with dynamic lighting & backface -->
+          <div class="page-turn-overlay" id="page-turn-overlay" aria-hidden="true">
+            <div class="turn-front" id="turn-front">
+              <div class="turn-specular-light"></div>
+            </div>
+            <div class="turn-back" id="turn-back">
+              <div class="turn-specular-light"></div>
+            </div>
+          </div>
+
+          <!-- Book Desk Drop Shadow with Ambient Occlusion -->
+          <div class="book-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- Mobile page toggle (shown only on mobile screens) -->
+      <div class="mobile-page-toggle" id="mobile-page-toggle" role="group" aria-label="Page side selector">
+        <button class="page-toggle-btn active" id="toggle-photo-btn" aria-pressed="true">📷 Photo Page</button>
+        <button class="page-toggle-btn" id="toggle-message-btn" aria-pressed="false">💌 Message Page</button>
+      </div>
+
+      <!-- Sleek Navigation Bar -->
+      <nav class="nav-bar" aria-label="Book navigation">
+        <button class="nav-btn nav-btn-flip" id="back-btn" aria-label="Previous spread">
+          <span class="nav-btn-arrow">&larr;</span> <span>Back</span>
+        </button>
+
+        <div class="nav-center-group">
+          <div class="nav-info-line">
+            <span class="page-indicator" id="page-indicator" aria-live="polite">Spread 1 of 12</span>
+            <button class="close-cover-btn" id="close-cover-btn" title="Close book and return to cover">
+              📕 Cover
+            </button>
+          </div>
+          
+          <div class="progress-bar-wrap" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-label="Reading progress" id="progress-wrap">
+            <div class="progress-bar-fill" id="progress-fill" style="width:8.33%"></div>
+          </div>
+        </div>
+
+        <button class="nav-btn nav-btn-flip" id="next-btn" aria-label="Next spread">
+          <span>Next</span> <span class="nav-btn-arrow">&rarr;</span>
+        </button>
+      </nav>
+
+    </section>
+
+    <!-- ── 3D BACK COVER SCREEN (SHOWN WHEN CLOSED FROM LAST PAGE) -->
+    <section id="back-cover-screen" aria-label="Book back cover">
+      <div class="book-cover-wrap">
+        <div class="book-cover-3d back-cover-3d" id="book-back-cover-3d" role="button" tabindex="0" aria-label="Closed back cover of the memory book">
+
+          <div class="cover-casing-back" aria-hidden="true"></div>
+          <div class="back-cover-page-block-left" aria-hidden="true"></div>
+          <div class="back-cover-page-block-bottom" aria-hidden="true"></div>
+
+          <div class="cover-face back-cover-face">
+            <div class="corner-bracket bracket-tl" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-tr" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-bl" aria-hidden="true"></div>
+            <div class="corner-bracket bracket-br" aria-hidden="true"></div>
+
+            <div class="cover-flourish" aria-hidden="true"></div>
+            <div class="cover-inner-border" aria-hidden="true"></div>
+
+            <p class="closed-love-sentence" id="closed-love-message">I love you, Bhai.</p>
+          </div>
+
+          <div class="cover-spine back-cover-spine" aria-hidden="true">
+            <div class="spine-rib rib-top"></div>
+            <div class="spine-rib rib-mid-top"></div>
+            <span class="spine-title">BHAI • MEMORY BOOK</span>
+            <div class="spine-rib rib-mid-bot"></div>
+            <div class="spine-rib rib-bot"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Celebration Fireworks & Confetti Overlay -->
+    <div class="final-sparkle" id="final-sparkle" aria-hidden="true" style="display:none"></div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
