@@ -812,7 +812,7 @@ function stopBackgroundAudio() {
     clearTimeout(synthMusicTimer);
     synthMusicTimer = null;
   }
-  const bgAudio = $('bg-audio');
+  const bgAudio = $('final-bday-audio');
   if (bgAudio && !bgAudio.paused) {
     try { bgAudio.pause(); } catch (e) {}
   }
@@ -874,7 +874,7 @@ function playFinalBirthdaySong() {
   const bdayAudio = $('final-bday-audio');
   if (bdayAudio) {
     try {
-      bdayAudio.currentTime = 0;
+      if (!bdayAudio.paused) return;
       bdayAudio.volume = 0.85;
       const p = bdayAudio.play();
       if (p && typeof p.then === 'function') {
@@ -889,14 +889,7 @@ function playFinalBirthdaySong() {
 }
 
 function stopFinalBirthdaySong() {
-  if (bdaySongTimer) {
-    clearTimeout(bdaySongTimer);
-    bdaySongTimer = null;
-  }
-  const bdayAudio = $('final-bday-audio');
-  if (bdayAudio && !bdayAudio.paused) {
-    try { bdayAudio.pause(); bdayAudio.currentTime = 0; } catch (e) {}
-  }
+  /* Song now plays from the first page to the last — never stop it. */
 }
 
 function startAudioAutomatically() {
@@ -904,7 +897,7 @@ function startAudioAutomatically() {
   hasStartedAudio = true;
   try { getAudioContext(); } catch (err) {}
 
-  const bgAudio = $('bg-audio');
+  const bgAudio = $('final-bday-audio');
   if (bgAudio) {
     try {
       const p = bgAudio.play();
@@ -912,16 +905,16 @@ function startAudioAutomatically() {
         p.then(() => {
           // MP3 plays successfully
         }).catch(() => {
-          startContinuousSynthMelody();
+          startWebAudioBirthdaySong();
         });
       } else {
-        startContinuousSynthMelody();
+        startWebAudioBirthdaySong();
       }
     } catch (err) {
-      startContinuousSynthMelody();
+      startWebAudioBirthdaySong();
     }
   } else {
-    startContinuousSynthMelody();
+    startWebAudioBirthdaySong();
   }
 }
 
